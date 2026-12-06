@@ -1,0 +1,35 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { SITE } from '../utils/site';
+import { url } from '../utils/url';
+---
+<Layout title="Kontakt" slug="kontakt">
+<h1>Kontakt</h1>
+<aside class="todo"><strong>Hinweis:</strong> Unternehmen, Kontaktperson und Anschrift sind fiktiv. Die E-Mail-Adresse ist die echte Projektkontaktadresse.</aside>
+<address>
+  {SITE.firma}<br>
+  Jana Beispiel (fiktive Person)<br>
+  Musterstraße 1 (fiktive Anschrift)<br>
+  1010 Wien, Österreich<br>
+  E-Mail: <a href={`mailto:${SITE.email}`}>{SITE.email}</a><br>
+  Telefon und Öffnungszeiten: für dieses Übungsprojekt nicht eingerichtet.
+</address>
+<h2>Kontaktformular-Demo</h2>
+<form id="contact" novalidate>
+<div class="field"><label for="c-name">Name</label><input id="c-name" autocomplete="name" required></div>
+<div class="field"><label for="c-mail">E-Mail-Adresse</label><input id="c-mail" type="email" autocomplete="email" required></div>
+<div class="field"><label for="c-msg">Nachricht</label><textarea id="c-msg" rows="5" required></textarea></div>
+<div class="field"><label><input type="checkbox" required> Ich habe die <a href={url("datenschutz")}>Datenschutzerklärung</a> gelesen.</label></div>
+<button type="submit">Nachricht senden</button>
+<p id="c-status" role="status"></p></form>
+</Layout>
+<script>
+  const ct = document.querySelector<HTMLFormElement>('#contact')!;
+  const st = document.querySelector<HTMLElement>('#c-status')!;
+  ct.addEventListener('submit', (e) => {
+    e.preventDefault();
+    st.textContent = ct.checkValidity()
+      ? 'Demo: Nachricht „gesendet“. Es wurden keine Daten übertragen.'
+      : 'Bitte alle Felder ausfüllen und die Datenschutzerklärung bestätigen.';
+  });
+</script>

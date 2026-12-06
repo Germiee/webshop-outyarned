@@ -1,0 +1,36 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { SITE } from '../utils/site';
+import { url } from '../utils/url';
+---
+<Layout title="Shop" slug="shop">
+<h1>Shop</h1>
+<ul class="grid products">
+<li><h2>Outyarned</h2><p class="price">14,99 € einmalig</p><p>Gemütliches Offline-Puzzlespiel rund um Wolle und Stricken. Digitale Einzelplatzlizenz für eine Person zur privaten Nutzung.</p><button type="button" data-cart="Outyarned">In den Demo-Warenkorb</button></li>
+</ul>
+<p class="todo">Musterangebot für die Übung, kein echter Verkauf. Preis und Geschäftsmodell sind fiktiv. Widerrufshinweise: <a href={url("lizenz#widerruf")}>siehe Lizenz</a>.</p>
+<section aria-labelledby="wk"><h2 id="wk">Warenkorb (Demo)</h2>
+<p id="cart-status" role="status">Der Warenkorb ist leer.</p>
+<form id="checkout" novalidate hidden>
+<div class="field"><label for="co-mail">E-Mail-Adresse</label><input id="co-mail" type="email" autocomplete="email" required></div>
+<div class="field"><label><input type="checkbox" required> Ich akzeptiere die <a href={url("lizenz")}>Lizenzbedingungen</a>.</label></div>
+<button type="submit">Demo-Kauf abschließen</button>
+<p id="co-msg" role="status"></p></form></section>
+</Layout>
+<script>
+  const $ = (s: string) => document.querySelector<HTMLElement>(s)!;
+  const cart: string[] = [];
+  document.querySelectorAll<HTMLElement>('[data-cart]').forEach((b) =>
+    b.addEventListener('click', () => {
+      cart.push(b.dataset.cart!);
+      $('#cart-status').textContent = `Im Warenkorb: ${cart.join(', ')}.`;
+      $('#checkout').hidden = false;
+    }));
+  const co = $('#checkout') as HTMLFormElement;
+  co.addEventListener('submit', (e) => {
+    e.preventDefault();
+    $('#co-msg').textContent = co.checkValidity()
+      ? 'Demo: Der Bestellablauf wurde simuliert. Es wurden keine Daten gesendet und kein Kauf abgeschlossen.'
+      : 'Bitte E-Mail-Adresse angeben und die Lizenzbedingungen akzeptieren.';
+  });
+</script>

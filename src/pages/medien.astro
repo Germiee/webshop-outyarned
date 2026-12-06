@@ -1,0 +1,20 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { SITE } from '../utils/site';
+import { url } from '../utils/url';
+---
+<Layout title="Medien & Lizenzen" slug="medien">
+<h1>Medien und Lizenzen</h1>
+<p>Nachweis der auf dieser Website verwendeten Medien mit Urheber:in, Quelle, Lizenz und Änderungen.</p>
+<table><caption>Verwendete Medien</caption>
+<thead><tr><th scope="col">Medium</th><th scope="col">Art</th><th scope="col">Urheber / Quelle</th><th scope="col">Lizenz</th><th scope="col">Änderungen</th></tr></thead>
+<tbody>
+<tr><td>Katzenvideo „Cat kneading blanket“ (Startseite)</td><td>Video (ohne Ton)</td><td>Grendelkhan, <a href="https://commons.wikimedia.org/wiki/File:Cat_kneading_blanket.gk.webm">Wikimedia Commons</a></td><td><a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></td><td>Unverändert eingebunden</td></tr>
+<tr><td>Plattformlogos iOS, Android, Mac, Windows und Linux (Startseite)</td><td>SVG-Icons</td><td><a href="https://fontawesome.com/">Font Awesome Free Brands</a> (Fonticons, Inc.)</td><td><a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>; die Markenrechte an den Plattformlogos verbleiben bei den jeweiligen Inhaber:innen.</td><td>Lokale SVG-Darstellung in der Website-Farbe; Apple-Logo für iOS und Mac.</td></tr>
+<tr><td>Atkinson Hyperlegible</td><td>Schriftart</td><td>Braille Institute of America, Inc., ausgeliefert über <a href="https://fontsource.org/fonts/atkinson-hyperlegible">Fontsource</a> (selbst gehostet)</td><td><a href="https://openfontlicense.org/">SIL OFL 1.1</a></td><td>Unverändert</td></tr>
+<tr><td>Nunito</td><td>Schriftart</td><td><a href="https://fonts.google.com/specimen/Nunito">Google Fonts</a>, lokal ausgeliefert über <a href="https://fontsource.org/fonts/nunito">Fontsource</a></td><td><a href="https://openfontlicense.org/">SIL OFL 1.1</a></td><td>Unverändert</td></tr>
+<tr><td>Katzenkopf-Bildmarke und Favicon</td><td>Grafik (SVG)</td><td>Katzenkopf: Eigenwerk, Datei <code>src/media/Logo.svg</code>. Favicon: eigens für das Übungsprojekt gestaltet.</td><td>© BakenekoNet Games (fiktiv), alle Rechte vorbehalten</td><td>Katzenkopf-SVG für die Webdarstellung auf das Motiv zugeschnitten; Favicon mit initialem „O“ in der Markenfarbe.</td></tr>
+<tr><td>Alle Texte</td><td>Text</td><td>Eigenwerk und redaktionelle Beiträge für das Übungsprojekt</td><td>© BakenekoNet Games (fiktiv), alle Rechte vorbehalten</td><td>–</td></tr>
+</tbody></table>
+</Layout>
+

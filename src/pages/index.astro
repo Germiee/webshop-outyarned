@@ -1,0 +1,30 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { SITE } from '../utils/site';
+import { url } from '../utils/url';
+import PlatformLogos from '../components/PlatformLogos.astro';
+---
+<Layout title="Start" slug="">
+<section class="hero" lang="en"><h1>{SITE.name}</h1>
+<p class="lead">{SITE.claim}</p>
+<p>Short but sweet and perfect for anywhere.</p>
+<p>Runs on iOS, Android, Mac, Windows, and Linux.</p>
+<PlatformLogos />
+<div class="hero-cta-wrap"><a class="btn hero-cta" href={url("shop")}>Zum Shop</a></div>
+</section>
+<section aria-labelledby="katzenvideo">
+<h2 id="katzenvideo" lang="de">Katzenpause</h2>
+<figure>
+  <video controls preload="none" width="1920" height="1080" aria-label="Eine getigerte Katze knetet eine helle Decke" aria-describedby="cat-desc">
+    <source src="https://commons.wikimedia.org/wiki/Special:FilePath/Cat_kneading_blanket.gk.webm" type="video/webm" />
+    Ihr Browser unterstützt kein WebM-Video. <a href="https://commons.wikimedia.org/wiki/File:Cat_kneading_blanket.gk.webm">Video auf Wikimedia Commons ansehen</a>.
+  </video>
+  <figcaption id="cat-desc">
+    Eine getigerte Katze knetet mit ihren Vorderpfoten wiederholt eine helle Decke. Video: <a href="https://commons.wikimedia.org/wiki/User:Grendelkhan">Grendelkhan</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, via Wikimedia Commons.
+    <details><summary>Textalternative zum Video</summary>
+    <p>Das 12 Sekunden lange Video zeigt eine getigerte Katze, die auf einer weichen, hellen Decke liegt und sie abwechselnd mit den Vorderpfoten knetet. Das Video ist ohne Ton.</p></details>
+  </figcaption>
+</figure>
+</section>
+</Layout>
+

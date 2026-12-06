@@ -1,0 +1,9 @@
+---
+import { url } from '../utils/url';
+const { items, current } = Astro.props;
+---
+<ul>
+  {items.map(([slug, label]) => (
+    <li><a href={url(slug)} aria-current={current === slug ? 'page' : undefined}>{label}</a></li>
+  ))}
+</ul>

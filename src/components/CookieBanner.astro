@@ -1,0 +1,20 @@
+---
+import { url } from '../utils/url';
+---
+<div id="cookie" class="cookie" role="dialog" aria-labelledby="ck-t" hidden>
+  <h2 id="ck-t">Datenschutzeinstellungen (Demo)</h2>
+  <p>Dieses Übungsprojekt setzt keine Analyse- oder Marketing-Cookies. Die Auswahl wird nur im localStorage Ihres Browsers gespeichert; Analyse-Skripte werden nicht geladen. Details in der <a href={url('datenschutz')}>Datenschutzerklärung</a>.</p>
+  <button type="button" data-ck="all">Alle akzeptieren (Demo)</button>
+  <button type="button" data-ck="necessary" class="secondary">Nur notwendige (Demo)</button>
+</div>
+<script>
+  const ck = document.querySelector<HTMLElement>('#cookie')!;
+  try { if (!localStorage.getItem('consent')) ck.hidden = false; } catch { ck.hidden = false; }
+  ck.addEventListener('click', (e) => {
+    const v = (e.target as HTMLElement).dataset.ck;
+    if (!v) return;
+    try { localStorage.setItem('consent', v); } catch {}
+    ck.hidden = true;
+    // if (v === 'all') { /* hier würde das Analyse-Skript geladen */ }
+  });
+</script>

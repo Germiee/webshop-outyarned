@@ -1,0 +1,36 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { SITE } from '../utils/site';
+import catMark from '../media/Logo.svg';
+---
+<Layout title="Über uns" slug="about">
+<h1>Über uns</h1>
+<p class="brand-intro">BakenekoNet Games (fiktiv) ist ein Indie-Studio für gemütliche Offline-Spiele. Das erste Spiel, <em>Outyarned</em>, verbindet entspannte Rätsel mit einer wolligen Katzenwelt.</p>
+<h2 id="marken">Unsere Marken</h2>
+<p>Die drei Markenformen sollen unterschiedliche Kennzeichen des Spiels schützen: seinen Namen, sein Bildmotiv und die wiedererkennbare Markenfarbe. Die Beschreibungen sind ein Konzept für die Übung, keine Aussage über eine erfolgte Anmeldung.</p>
+<table><caption>Geplante Markenformen und passende Nizza-Klassen</caption>
+<thead><tr><th scope="col">Markenform</th><th scope="col">Darstellung</th><th scope="col">Bedeutung</th><th scope="col">Nizza-Klassen</th></tr></thead>
+<tbody>
+<tr>
+  <th scope="row">Wortmarke</th>
+  <td><span class="wordmark-sample">Outyarned</span></td>
+  <td>Der Spielname als Wort, unabhängig von Schriftgestaltung, Farbe oder Logo.</td>
+  <td>9 – herunterladbare Videospielsoftware</td>
+</tr>
+<tr>
+  <th scope="row">Bildmarke</th>
+  <td><img class="brand-image-mark" src={catMark.src} alt="Stilisierter Katzenkopf als Bildmarke für Outyarned" width="72" height="72"></td>
+  <td>Der Katzenkopf steht für die gemütliche Katzenwelt des Spiels.</td>
+  <td>9 – herunterladbare Videospielsoftware</td>
+</tr>
+<tr>
+  <th scope="row">Farbmarke</th>
+  <td><span class="color-mark-swatch" role="img" aria-label="Deckendes helles Flieder, HEX #E1C1FF"></span><code>#E1C1FF</code></td>
+  <td>Helles Flieder soll die ruhige, weiche und verspielte Stimmung des Spiels vermitteln. Die Farbmarke ist als einzelne deckende Farbe gemeint, nicht als Logo oder Farbverlauf.</td>
+  <td>9 – herunterladbare Videospielsoftware</td>
+</tr>
+</tbody></table>
+<p>Bei Unterhaltungs- oder Spielediensten könnte zusätzlich Klasse 41 relevant sein; entscheidend ist das konkrete Waren- und Dienstleistungsverzeichnis. Eine Farbmarke muss präzise beschrieben sein und als Hinweis auf die betriebliche Herkunft dienen können; die Eintragungsfähigkeit einer einzelnen Farbe ist nicht garantiert.</p>
+<p class="todo"><strong>Markenrecherche:</strong> Die Marken wurden am 6. Dezember 2026 in TMview geprüft. Eine Datenbankrecherche ist keine Garantie für Verfügbarkeit oder Eintragungsfähigkeit und ersetzt keine rechtliche Prüfung.</p>
+</Layout>
+

@@ -1,0 +1,36 @@
+---
+import '@fontsource/atkinson-hyperlegible/400.css';
+import '@fontsource/atkinson-hyperlegible/700.css';
+import '@fontsource/nunito/400.css';
+import '@fontsource/nunito/700.css';
+import '../styles/global.css';
+import catMark from '../media/Logo.svg';
+import NavList from '../components/NavList.astro';
+import CookieBanner from '../components/CookieBanner.astro';
+import { SITE, NAV, FOOT } from '../utils/site';
+import { url } from '../utils/url';
+const { title, slug = '' } = Astro.props;
+---
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{title} – {SITE.name}</title>
+  <meta name="description" content={SITE.claim} />
+  <link rel="icon" href={url('img/favicon.svg')} type="image/svg+xml" />
+</head>
+<body>
+  <a class="skip" href="#main">Zum Inhalt springen</a>
+  <header class="site-header">
+    <a class="brand" href={url()}><img src={catMark.src} alt="" width="100" height="100" /><span>{SITE.name}</span></a>
+    <nav aria-label="Hauptnavigation"><NavList items={NAV} current={slug} /></nav>
+  </header>
+  <main id="main" tabindex="-1"><slot /></main>
+  <footer class="site-footer">
+    <p>© 2026 {SITE.firma}</p>
+    <nav aria-label="Rechtliches"><NavList items={FOOT} current={slug} /></nav>
+  </footer>
+  <CookieBanner />
+</body>
+</html>

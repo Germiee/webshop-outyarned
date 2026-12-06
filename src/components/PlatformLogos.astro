@@ -1,0 +1,28 @@
+---
+import { faAndroid, faApple, faLinux, faWindows } from '@fortawesome/free-brands-svg-icons';
+
+const platforms = [
+  { name: 'iOS', icon: faApple },
+  { name: 'Android', icon: faAndroid },
+  { name: 'Mac', icon: faApple },
+  { name: 'Windows', icon: faWindows },
+  { name: 'Linux', icon: faLinux },
+].map(({ name, icon }) => {
+  const [width, height, , , iconPaths] = icon.icon;
+  return {
+    name,
+    viewBox: `0 0 ${width} ${height}`,
+    paths: Array.isArray(iconPaths) ? iconPaths : [iconPaths],
+  };
+});
+---
+<ul class="platform-list" aria-label="Supported platforms">
+  {platforms.map(({ name, viewBox, paths }) => (
+    <li>
+      <svg viewBox={viewBox} aria-hidden="true">
+        {paths.map((path) => <path d={path} />)}
+      </svg>
+      <span>{name}</span>
+    </li>
+  ))}
+</ul>

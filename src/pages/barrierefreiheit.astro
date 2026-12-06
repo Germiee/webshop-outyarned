@@ -1,0 +1,18 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { SITE } from '../utils/site';
+import { url } from '../utils/url';
+---
+<Layout title="Barrierefreiheitserklärung" slug="barrierefreiheit">
+<h1>Erklärung zur Barrierefreiheit</h1>
+<aside class="todo"><strong>Fiktive Unternehmensangaben:</strong> Betreiber, Kontaktperson und Anschrift sind erfunden; die E-Mail-Adresse ist die echte Projektkontaktadresse.</aside>
+<p>{SITE.firma} ist bemüht, die Website barrierefrei zugänglich zu machen und orientiert sich dabei an WCAG 2.2, Konformitätsstufe AA.</p>
+<h2>Stand der Vereinbarkeit</h2>
+<p>Am 6. Dezember 2026 wurde die Website mit WAVE geprüft; WAVE zeigte einen AIM-Score von 10/10. Zusätzlich wurde die Website manuell in Firefox anhand der WCAG 2.2, Konformitätsstufe AA, geprüft. Die angebotenen Funktionen ließen sich in der geprüften Firefox-Version bedienen, auch mit der Tastatur. Nach dieser Selbstprüfung wird die Website als mit WCAG 2.2 AA vereinbar eingeschätzt.</p>
+<p>Die Prüfung erfolgte durch die Projektverantwortlichen und ist keine unabhängige Zertifizierung. Die Aussage bezieht sich auf den am genannten Datum geprüften Stand der Website.</p>
+<h2>Bekannte Einschränkungen</h2><ul><li>Die eingebundenen Videos haben keinen Ton. Eine kurze Textalternative ist jeweils vorhanden.</li><li>Externe Medien hängen von der Verfügbarkeit und Bedienbarkeit von Wikimedia Commons ab.</li></ul>
+<h2>Feedback und Kontakt</h2><p>Rückmeldungen zu Barrieren: <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p>
+<h2>Durchsetzungsverfahren</h2><p>Da es sich um ein fiktives Projekt ohne tatsächliche Betreiberin handelt, wird hier kein konkretes Durchsetzungsverfahren behauptet. Bei einem realen Angebot muss die zuständige Stelle nach dem anwendbaren Recht ergänzt werden.</p>
+<p>Prüfstand: 6. Dezember 2026.</p>
+</Layout>
+
